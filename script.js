@@ -1,4 +1,7 @@
 let displayVar;
+let op1 = null;
+let op2 = null;
+let operator;
 
 const display = document.querySelector('#display');
 
@@ -15,8 +18,29 @@ rows.forEach((row) => {
                     displayVar = displayVar.slice(0, -1);
                 }
                 else if (buttonPressed === '=') {
-                    let out = evaluate(displayVar);
-                    displayVar = out.toString();       
+                    let temp = displayVar.split(operator);
+                    op2 = +temp[1];
+                    let out = getOutput(op1, op2, operator);
+                    displayVar = out.toString();
+                    // refresh states after evaluating expression
+                    op1 = null;
+                    op2 = null;
+                }
+                else if (['+','-','*','/'].includes(buttonPressed)) {
+                    // if op1 and op2 are already non-null; 
+                    // 1. evaluate them, 
+                    // 2. store result in op1,
+                    // 3. store the user pressed op in operator
+                    if (op1 != null) {
+                        displayVar = getOutput(op1, op2, operator);
+                        op1 = +displayVar;
+                        displayVar.toString();
+                    }
+                    else {
+                        op1 = +displayVar;
+                    }
+                    operator = buttonPressed;
+                    displayVar += buttonPressed;
                 }
                 else {
                     if (displayVar === undefined) {
@@ -44,14 +68,6 @@ function isValid(displayVar, buttonPressed) {
 }
 function showError(displayVar, buttonPressed) {
 
-}
-
-function evaluate(displayVar) {
-    let stack = displayVar.split('');
-    let op2 = +stack.pop();
-    let operator = stack.pop();
-    let op1 = +stack.pop();
-    return getOutput(op1, op2, operator);
 }
 
 function getOutput(operand1, operand2, operator) {
