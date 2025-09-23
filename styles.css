@@ -9,30 +9,40 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    height: 500px;
+    height: 600px;
     width: 400px;
     background: rgb(68, 68, 68);
     border-radius: 6px;
 }
 
-#main-container > div {
-    display: flex;
+#display {
     flex: 1;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-}
-
-#main-container > div > div {
-    height: 40px;
-    flex: 1;
-    text-align: center;
-    width: 40px;
-    color: white;
-    font-size: 22px;
-}
-
-.display {
     background: rgb(200, 200, 200);
     border-radius: 6px;
+    text-align: center;
+    font-size: 26px;
+    padding-top: 40px;
+}
+
+#buttons{
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+#row{
+    flex: 1;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+}
+
+#row > div {
+    font-size: 22px;
+    height: 40px;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
