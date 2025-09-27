@@ -7,6 +7,7 @@ let displayVar = '';
 let op1 = null;
 let op2 = null;
 let operator;
+let prevEqual= null;
 
 const display = document.querySelector('#display');
 
@@ -32,7 +33,8 @@ rows.forEach((row) => {
                 else if (buttonPressed === '=') {
                     let temp = displayVar.split(operator);
                     op2 = +temp[1];
-                    displayVar = getOutput(op1, op2, operator).toString();
+                    prevEqual = getOutput(op1, op2, operator).toString();
+                    displayVar = '';
                     // refresh states after evaluating expression
                     op1 = null;
                     op2 = null;
@@ -70,16 +72,13 @@ rows.forEach((row) => {
                         displayVar += buttonPressed;
                     }
                 }
-                showDisplay(displayVar);
+                (prevEqual != null) ? showDisplay(prevEqual) : showDisplay(displayVar);
+                prevEqual = null;
             }
             else {
                 showError(displayVar, buttonPressed);
             }
         }
-    })
-    row.addEventListener('mousedow', (e) => {
-        const button = e.target.id;
-        button.style.background = black;
     })
 })
 
